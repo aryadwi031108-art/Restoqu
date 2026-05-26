@@ -1,0 +1,646 @@
+'''html
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Resto Enakin - Premium Classic</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        /* Sembunyikan scrollbar untuk slider menu/tab */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+</head>
+<body class="bg-[#f7f3e8] font-serif text-[#2c2b2a]">
+
+    <!-- App Container -->
+    <div id="app" class="max-w-md mx-auto min-h-screen relative overflow-hidden bg-[#f7f3e8] flex flex-col shadow-2xl">
+        
+        <!-- ================= PAGE: LOGIN ================= -->
+        <div id="page-login" class="flex-1 flex flex-col items-center justify-center p-4 relative z-10">
+            <!-- Ornamen Sudut -->
+            <div class="absolute top-4 left-4 w-12 h-12 border-t-2 border-l-2 border-[#6d1b2a] opacity-30"></div>
+            <div class="absolute top-4 right-4 w-12 h-12 border-t-2 border-r-2 border-[#6d1b2a] opacity-30"></div>
+            <div class="absolute bottom-4 left-4 w-12 h-12 border-b-2 border-l-2 border-[#6d1b2a] opacity-30"></div>
+            <div class="absolute bottom-4 right-4 w-12 h-12 border-b-2 border-r-2 border-[#6d1b2a] opacity-30"></div>
+
+            <div class="mb-10 text-center">
+                <!-- Logo -->
+                <div class="flex flex-col items-center justify-center">
+                    <div class="relative mb-2 text-[#6d1b2a]">
+                        <i data-lucide="utensils" class="w-10 h-10 mx-auto" stroke-width="1.5"></i>
+                        <div class="absolute -top-3 left-1/2 -translate-x-1/2 flex gap-0.5 text-[#b8860b]">
+                            <i data-lucide="star" class="w-2 h-2 fill-current"></i>
+                            <i data-lucide="star" class="w-2 h-2 fill-current"></i>
+                            <i data-lucide="star" class="w-2 h-2 fill-current"></i>
+                            <i data-lucide="star" class="w-2 h-2 fill-current"></i>
+                            <i data-lucide="star" class="w-2 h-2 fill-current"></i>
+                        </div>
+                    </div>
+                    <h1 class="text-3xl font-serif font-bold tracking-tight leading-none">ENAKIN</h1>
+                    <div class="flex items-center gap-2 mt-1">
+                        <div class="h-[1px] w-4 bg-[#6d1b2a]"></div>
+                        <span class="text-[10px] uppercase tracking-[0.3em] text-[#6d1b2a] font-bold">Resto & Lounge</span>
+                        <div class="h-[1px] w-4 bg-[#6d1b2a]"></div>
+                    </div>
+                </div>
+
+                <p class="text-[#5a5753] text-sm mt-4 italic font-light">"A Symphony of Tastes Since 1999"</p>
+                <div class="flex items-center justify-center gap-1.5 mt-3 text-[#8c8880]">
+                    <i data-lucide="clock" class="w-3 h-3"></i>
+                    <span class="font-sans text-[9px] font-bold uppercase tracking-widest">Buka Jam 08.00 - Tutup Jam 22.00</span>
+                </div>
+            </div>
+
+            <!-- Login Form Card -->
+            <div class="w-full bg-[#fdfbf7] p-8 rounded-sm shadow-[0_15px_30px_rgba(0,0,0,0.08)] border border-[#e5dfd3] relative">
+                <div class="absolute inset-1.5 border border-[#e5dfd3] pointer-events-none"></div>
+
+                <form id="loginForm" class="space-y-6 relative z-10">
+                    <div class="text-center mb-6">
+                        <span class="text-[10px] font-bold text-[#6d1b2a] uppercase tracking-widest border-b border-[#6d1b2a] pb-1">Reservasi Meja</span>
+                    </div>
+
+                    <div>
+                        <div class="grid grid-cols-3 gap-2" id="roomSelector">
+                            <!-- Tombol Ruangan -->
+                            <button type="button" data-room="Main Dining" class="room-btn flex flex-col items-center justify-center gap-2 p-3 border border-[#6d1b2a] bg-[#6d1b2a] text-[#f7f3e8] transition-all">
+                                <i data-lucide="utensils" class="w-[18px] h-[18px]"></i>
+                                <span class="text-[9px] font-sans font-bold uppercase text-center tracking-widest">Dining</span>
+                            </button>
+                            <button type="button" data-room="VIP Room" class="room-btn flex flex-col items-center justify-center gap-2 p-3 border border-[#d3ccc0] bg-transparent text-[#5a5753] hover:bg-[#f2ece1] transition-all">
+                                <i data-lucide="crown" class="w-[18px] h-[18px]"></i>
+                                <span class="text-[9px] font-sans font-bold uppercase text-center tracking-widest">VIP</span>
+                            </button>
+                            <button type="button" data-room="Lounge Hiburan" class="room-btn flex flex-col items-center justify-center gap-2 p-3 border border-[#d3ccc0] bg-transparent text-[#5a5753] hover:bg-[#f2ece1] transition-all">
+                                <i data-lucide="music" class="w-[18px] h-[18px]"></i>
+                                <span class="text-[9px] font-sans font-bold uppercase text-center tracking-widest">Lounge</span>
+                            </button>
+                        </div>
+                        <input type="hidden" id="selectedRoom" value="Main Dining">
+                        <p class="text-center mt-3 text-[#a39f98] font-sans text-[8px] uppercase tracking-wider">*VIP & Lounge memiliki akses khusus.</p>
+                    </div>
+
+                    <div class="space-y-4 pt-2">
+                        <input type="text" id="guestName" required class="w-full px-0 py-3 bg-transparent border-b-2 border-[#d3ccc0] focus:border-[#6d1b2a] transition-all outline-none text-[#2c2b2a] placeholder-[#a39f98] font-serif text-center text-lg" placeholder="Nama Lengkap Anda">
+                        <input type="number" id="guestTable" required class="w-full px-0 py-3 bg-transparent border-b-2 border-[#d3ccc0] focus:border-[#6d1b2a] transition-all outline-none text-[#2c2b2a] placeholder-[#a39f98] font-serif text-center text-lg" placeholder="Nomor Meja">
+                    </div>
+
+                    <button type="submit" class="w-full bg-[#2c2b2a] hover:bg-[#1a1919] text-[#f7f3e8] font-sans font-bold py-4 flex items-center justify-center gap-2 transition-transform active:scale-95 text-[11px] uppercase tracking-[0.2em] mt-6 border border-[#2c2b2a]">
+                        Lihat Menu <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                    </button>
+                </form>
+            </div>
+        </div>
+
+
+        <!-- ================= PAGE: MENU ================= -->
+        <div id="page-menu" class="hidden flex-1 flex flex-col relative pb-24">
+            
+            <!-- Header Menu -->
+            <header class="px-5 py-4 sticky top-0 z-30 bg-[#f7f3e8]/95 backdrop-blur-md border-b-2 border-[#d3ccc0] shadow-sm">
+                <div class="flex justify-between items-center mb-4">
+                    <!-- Logo Kecil -->
+                    <div class="flex flex-col items-center justify-center">
+                        <div class="relative mb-1">
+                            <i data-lucide="utensils" class="w-6 h-6 text-[#6d1b2a] mx-auto" stroke-width="1.5"></i>
+                        </div>
+                        <h1 class="text-xl font-serif font-bold text-[#2c2b2a] tracking-tight leading-none">ENAKIN</h1>
+                    </div>
+
+                    <div class="text-right">
+                        <p class="text-[#5a5753] text-xs italic mb-1">Bienvenue, <span id="displayName" class="font-bold text-[#2c2b2a] not-italic">Tamu</span></p>
+                        <div class="flex items-center justify-end gap-2">
+                            <span id="displayTable" class="text-[9px] font-sans font-bold text-[#2c2b2a] border border-[#2c2b2a] px-1.5 py-0.5 uppercase tracking-wider">Meja -</span>
+                            <span id="displayRoom" class="text-[9px] font-sans font-bold uppercase tracking-wider px-1.5 py-0.5 border border-[#6d1b2a] text-[#6d1b2a]">Dining</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tabs -->
+                <div class="flex gap-4 overflow-x-auto no-scrollbar pt-2" id="menuTabs">
+                    <button data-tab="makanan" class="tab-btn flex-shrink-0 py-2 text-[11px] font-sans font-bold uppercase tracking-widest transition-all border-b-2 border-[#6d1b2a] text-[#6d1b2a]">Main Course</button>
+                    <button data-tab="snack" class="tab-btn flex-shrink-0 py-2 text-[11px] font-sans font-bold uppercase tracking-widest transition-all border-b-2 border-transparent text-[#8c8880]">Appetizers & Desserts</button>
+                    <button data-tab="minuman" class="tab-btn flex-shrink-0 py-2 text-[11px] font-sans font-bold uppercase tracking-widest transition-all border-b-2 border-transparent text-[#8c8880]">Beverages</button>
+                </div>
+            </header>
+
+            <div class="p-5 flex-1 overflow-y-auto pb-8">
+                
+                <!-- Promo Slider (Statis) -->
+                <div class="flex gap-4 overflow-x-auto no-scrollbar snap-x snap-mandatory pb-6">
+                    <div class="shrink-0 w-[85%] bg-[#2c2b2a] p-1 border border-[#d3ccc0] snap-center rounded-sm shadow-sm">
+                        <div class="border border-[#d3ccc0] border-dashed p-4 h-full flex flex-col justify-center">
+                            <h3 class="font-serif text-lg text-[#f7f3e8] italic mb-2">Exclusive Offer</h3>
+                            <p class="text-[10px] font-sans font-bold text-[#b8860b] uppercase tracking-widest leading-relaxed">Complimentary Dessert for Premium Guests</p>
+                        </div>
+                    </div>
+                    <div class="shrink-0 w-[85%] bg-[#6d1b2a] p-1 border border-[#d3ccc0] snap-center rounded-sm shadow-sm">
+                        <div class="border border-[#d3ccc0] border-dashed p-4 h-full flex flex-col justify-center">
+                            <h3 class="font-serif text-lg text-[#f7f3e8] italic mb-2">Wine Tasting</h3>
+                            <p class="text-[10px] font-sans font-bold text-[#e5dfd3] uppercase tracking-widest leading-relaxed">Diskon 20% Koleksi Red Wine Sommelier.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Menu List Container -->
+                <div class="text-center mb-6">
+                    <div class="h-[1px] w-full bg-[#d3ccc0] relative">
+                       <span id="tabTitle" class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 bg-[#f7f3e8] px-4 font-sans text-[10px] font-bold uppercase tracking-[0.2em] text-[#6d1b2a]">Plats Principaux</span>
+                    </div>
+                </div>
+                
+                <div id="menuContainer" class="space-y-6">
+                    <!-- Konten menu akan di-render via JavaScript -->
+                </div>
+            </div>
+
+            <!-- Floating Cart Bar -->
+            <div id="floatingCart" class="fixed bottom-0 left-0 right-0 z-40 bg-[#2c2b2a] border-t-4 border-[#6d1b2a] shadow-[0_-10px_20px_rgba(0,0,0,0.15)] hidden max-w-md mx-auto">
+                <button onclick="goToPage('cart')" class="w-full p-4 flex justify-between items-center hover:opacity-90">
+                    <div class="flex items-center gap-4">
+                        <div class="relative">
+                            <i data-lucide="shopping-bag" class="w-6 h-6 text-[#b8860b]"></i>
+                            <span id="cartCountBadge" class="absolute -top-1 -right-2 bg-[#6d1b2a] text-[#f7f3e8] font-sans text-[9px] font-bold px-1.5 py-0.5 min-w-[18px] text-center">0</span>
+                        </div>
+                        <div class="text-left">
+                            <div class="font-sans text-[9px] text-[#a39f98] font-bold uppercase tracking-widest mb-0.5">Subtotal Pesanan</div>
+                            <div id="cartTotalText" class="font-serif text-lg text-[#f7f3e8] leading-none">Rp0</div>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-2 text-[#f7f3e8] font-sans font-bold text-[10px] uppercase tracking-widest">
+                        Lihat Nota <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+                    </div>
+                </button>
+            </div>
+        </div>
+
+
+        <!-- ================= PAGE: CART & PAYMENT METHOD ================= -->
+        <div id="page-cart" class="hidden flex-1 flex flex-col relative bg-[#f7f3e8]">
+            <header class="px-5 py-5 flex items-center justify-between bg-[#f7f3e8] z-10 sticky top-0 border-b-2 border-[#d3ccc0]">
+                <button onclick="goToPage('menu')" class="w-10 h-10 border border-[#2c2b2a] flex items-center justify-center text-[#2c2b2a] hover:bg-[#e5dfd3]">
+                    <i data-lucide="chevron-left" class="w-5 h-5"></i>
+                </button>
+                <div class="text-right">
+                    <h1 class="text-xl font-bold text-[#2c2b2a] leading-tight">Nota Pesanan</h1>
+                </div>
+            </header>
+
+            <div class="flex-1 px-5 pb-32 overflow-auto pt-6">
+                <!-- Bill / Struk -->
+                <div class="bg-[#fdfbf7] p-1 border border-[#d3ccc0] mb-8 shadow-sm relative">
+                    <div class="absolute top-2 left-2 w-2 h-2 border-t border-l border-[#2c2b2a]"></div>
+                    <div class="absolute top-2 right-2 w-2 h-2 border-t border-r border-[#2c2b2a]"></div>
+                    
+                    <div class="p-4 border border-[#e5dfd3]">
+                        <div class="text-center mb-6 border-b border-dashed border-[#d3ccc0] pb-4">
+                            <h2 class="text-lg font-serif font-bold">ENAKIN</h2>
+                        </div>
+
+                        <!-- Daftar pesanan di keranjang -->
+                        <div id="cartItemsList" class="space-y-4 mb-6">
+                            <!-- Dirender via JS -->
+                        </div>
+
+                        <!-- Ringkasan Biaya -->
+                        <div class="border-t border-[#2c2b2a] pt-4 space-y-2 font-sans text-xs text-[#5a5753]">
+                            <div class="flex justify-between">
+                                <span>Subtotal</span>
+                                <span id="billSubtotal" class="text-[#2c2b2a]">Rp0</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span>Tax (10%)</span>
+                                <span id="billTax" class="text-[#2c2b2a]">Rp0</span>
+                            </div>
+                            <div class="flex justify-between items-center">
+                                <span id="billServiceLabel">Service</span>
+                                <span id="billService" class="text-[#2c2b2a]">Rp0</span>
+                            </div>
+                        </div>
+                        
+                        <div class="border-t-2 border-double border-[#2c2b2a] mt-4 pt-4 flex justify-between items-end">
+                            <span class="font-sans text-xs font-bold uppercase tracking-widest text-[#2c2b2a]">Total</span>
+                            <span id="billGrandTotal" class="text-xl font-bold text-[#6d1b2a]">Rp0</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Metode Pembayaran -->
+                <div>
+                    <h3 class="font-sans text-[10px] font-bold text-[#5a5753] uppercase tracking-[0.2em] mb-4 text-center">Metode Pembayaran</h3>
+                    <div class="grid grid-cols-2 gap-3 font-sans" id="paymentMethods">
+                        <button type="button" data-method="qris" class="pay-btn p-4 border border-[#6d1b2a] bg-[#6d1b2a] text-[#f7f3e8] transition-all flex flex-col items-center gap-2">
+                            <i data-lucide="qr-code" class="w-5 h-5"></i>
+                            <span class="text-[10px] font-bold uppercase tracking-wider">QRIS</span>
+                        </button>
+                        <button type="button" data-method="gopay" class="pay-btn p-4 border border-[#d3ccc0] bg-transparent text-[#5a5753] transition-all flex flex-col items-center gap-2">
+                            <i data-lucide="smartphone-nfc" class="w-5 h-5"></i>
+                            <span class="text-[10px] font-bold uppercase tracking-wider">GoPay</span>
+                        </button>
+                        <button type="button" data-method="dana" class="pay-btn p-4 border border-[#d3ccc0] bg-transparent text-[#5a5753] transition-all flex flex-col items-center gap-2">
+                            <i data-lucide="wallet" class="w-5 h-5"></i>
+                            <span class="text-[10px] font-bold uppercase tracking-wider">DANA</span>
+                        </button>
+                        <button type="button" data-method="bank" class="pay-btn p-4 border border-[#d3ccc0] bg-transparent text-[#5a5753] transition-all flex flex-col items-center gap-2">
+                            <i data-lucide="landmark" class="w-5 h-5"></i>
+                            <span class="text-[10px] font-bold uppercase tracking-wider">Transfer</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tombol Lanjut Bayar -->
+            <div class="fixed bottom-0 left-0 right-0 p-5 bg-[#f7f3e8] border-t border-[#d3ccc0] z-20 max-w-md mx-auto">
+                <button onclick="goToPage('payment')" class="w-full bg-[#2c2b2a] text-[#f7f3e8] font-sans font-bold py-4 flex items-center justify-center gap-2 text-[11px] uppercase tracking-[0.2em] shadow-lg">
+                    Selesaikan Transaksi <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                </button>
+            </div>
+        </div>
+
+
+        <!-- ================= PAGE: PAYMENT SIMULATION ================= -->
+        <div id="page-payment" class="hidden min-h-screen bg-[#fdfbf7] flex flex-col items-center justify-center p-6 relative">
+            
+            <div class="w-full border border-[#d3ccc0] shadow-xl text-center pb-6">
+                <!-- Header Simulasi Bayar -->
+                <div class="p-6 border-b border-[#d3ccc0]">
+                    <h1 class="text-2xl font-serif font-bold text-[#2c2b2a]">ENAKIN</h1>
+                    <p id="payRoomInfo" class="text-[#5a5753] font-sans text-[9px] font-bold mt-2 uppercase tracking-[0.2em]">Table -</p>
+                    <div class="mt-6">
+                        <p class="font-sans text-[#a39f98] text-[9px] font-bold uppercase tracking-widest mb-1">Total Tagihan</p>
+                        <h2 id="payGrandTotal" class="text-3xl font-serif font-bold text-[#6d1b2a]">Rp0</h2>
+                    </div>
+                </div>
+
+                <!-- Instruksi Berubah sesuai metode yang dipilih -->
+                <div class="p-6 flex flex-col items-center justify-center min-h-[250px]" id="paymentInstructions">
+                    <!-- Dirender via JS -->
+                </div>
+
+                <button onclick="handlePaymentSuccess()" class="w-11/12 mx-auto bg-[#6d1b2a] text-[#f7f3e8] font-sans font-bold py-4 flex justify-center text-[10px] uppercase tracking-[0.2em] mb-2">
+                    Konfirmasi Pembayaran
+                </button>
+                <button onclick="goToPage('cart')" class="w-11/12 mx-auto text-[#5a5753] font-sans text-[9px] font-bold uppercase tracking-[0.2em] py-3">
+                    Kembali
+                </button>
+            </div>
+
+            <!-- MODAL SUKSES & WIFI -->
+            <div id="successModal" class="hidden absolute inset-0 z-50 bg-[#f7f3e8] flex-col items-center justify-center p-6">
+                <div class="w-full bg-[#fdfbf7] p-1 border border-[#e5dfd3] shadow-2xl text-center">
+                    <div class="border border-[#d3ccc0] p-8 m-1">
+                        <i data-lucide="check-circle-2" class="w-16 h-16 text-[#b8860b] mx-auto mb-4 bg-[#2c2b2a] rounded-full p-2"></i>
+                        <h2 class="text-2xl font-bold text-[#2c2b2a] mb-2 font-serif">Merci Beaucoup!</h2>
+                        <p class="text-[#5a5753] text-sm mb-8 italic">Transaksi berhasil. Hidangan berkelas Anda sedang dipersiapkan.</p>
+                        
+                        <!-- WiFi Card -->
+                        <div class="bg-[#2c2b2a] text-[#f7f3e8] p-1 mb-8 text-left border border-[#2c2b2a]">
+                            <div class="border border-[#4a4845] border-dashed p-5">
+                                <div class="flex items-center gap-3 mb-4 border-b border-[#4a4845] pb-3">
+                                    <i data-lucide="wifi" class="w-5 h-5 text-[#b8860b]"></i>
+                                    <h3 class="font-serif font-bold text-base tracking-wide">Akses Wi-Fi</h3>
+                                </div>
+                                <div class="space-y-3 font-sans">
+                                    <div class="flex justify-between items-center">
+                                        <span class="text-[10px] text-[#a39f98] uppercase tracking-widest">Jaringan</span>
+                                        <span class="text-sm font-bold tracking-wider">Enakin_Guest</span>
+                                    </div>
+                                    <div class="flex justify-between items-center">
+                                        <span class="text-[10px] text-[#a39f98] uppercase tracking-widest">Password</span>
+                                        <span class="text-sm font-bold text-[#b8860b] tracking-wider font-serif italic">restoenakin123</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <button onclick="resetApp()" class="w-full border border-[#2c2b2a] text-[#2c2b2a] font-sans font-bold py-3 text-[10px] uppercase tracking-[0.2em]">
+                            Kembali ke Beranda
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- MAIN SCRIPT (Logic & Data) -->
+    <script>
+        // Inisialisasi ikon Lucide
+        lucide.createIcons();
+
+        // Data Menu
+        const MENU_ITEMS = [
+            { id: 1, name: 'Wagyu A5 Sirloin', price: 950000, type: 'makanan', desc: 'Daging sapi Wagyu A5 import Jepang dengan tingkat marbling sempurna. Disajikan dengan saus jamur truffle hitam.', image: 'https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=400&q=80', label: 'Chef Rec' },
+            { id: 2, name: 'Lobster Ravioli', price: 320000, type: 'makanan', desc: 'Pasta ravioli buatan tangan diisi daging lobster utuh manis, dibalut saus mentega saffron.', image: 'https://images.unsplash.com/photo-1553659971-f01207815844?auto=format&fit=crop&w=400&q=80', label: 'Best Seller' },
+            { id: 3, name: 'Truffle Mushroom Risotto', price: 285000, type: 'makanan', desc: 'Nasi Arborio dimasak creamy dengan jamur porcini liar dan irisan black truffle segar.', image: 'https://images.unsplash.com/photo-1633337474564-1d9e9282362a?auto=format&fit=crop&w=400&q=80', label: null },
+            { id: 5, name: 'Beluga Caviar Blinis', price: 650000, type: 'snack', desc: 'Pancake tradisional Rusia ukuran gigitan dengan crème fraîche dan Kaviar Beluga di atasnya.', image: 'https://images.unsplash.com/photo-1662993175782-95f247d4e5d6?auto=format&fit=crop&w=400&q=80', label: 'Luxury' },
+            { id: 6, name: 'Classic Tiramisu', price: 120000, type: 'snack', desc: 'Pencuci mulut khas Italia. Biskuit espresso, krim mascarpone lembut, dan taburan kakao.', image: 'https://images.unsplash.com/photo-1571115177098-24ec42ed204d?auto=format&fit=crop&w=400&q=80', label: 'Best Seller' },
+            { id: 8, name: 'Golden Saffron Tea', price: 85000, type: 'minuman', desc: 'Teh herbal eksklusif diseduh perlahan dengan kelopak bunga saffron murni.', image: 'https://images.unsplash.com/photo-1596853877123-559d282ee0a9?auto=format&fit=crop&w=400&q=80', label: 'New' },
+            { id: 9, name: 'Artisan Rose Mocktail', price: 75000, type: 'minuman', desc: 'Minuman penyegar berkarbonasi dari ekstrak mawar asli, sari lemon, dan air soda.', image: 'https://images.unsplash.com/photo-1536935338773-84f509c2a2dc?auto=format&fit=crop&w=400&q=80', label: 'Signature' }
+        ];
+
+        // State Aplikasi
+        let state = {
+            name: '',
+            table: '',
+            roomType: 'Main Dining',
+            cart: [],
+            activeTab: 'makanan',
+            paymentMethod: 'qris'
+        };
+
+        // Utility
+        const formatIDR = (price) => new Intl.NumberFormat('id-ID', { style: 'currency', currency: 'IDR', minimumFractionDigits: 0 }).format(price);
+        
+        // Pilih Ruangan di Login
+        document.querySelectorAll('.room-btn').forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                const room = e.currentTarget.getAttribute('data-room');
+                state.roomType = room;
+                
+                // Ubah gaya tombol yang aktif
+                document.querySelectorAll('.room-btn').forEach(b => {
+                    b.classList.remove('border-[#6d1b2a]', 'bg-[#6d1b2a]', 'text-[#f7f3e8]');
+                    b.classList.add('border-[#d3ccc0]', 'bg-transparent', 'text-[#5a5753]');
+                });
+                
+                e.currentTarget.classList.remove('border-[#d3ccc0]', 'bg-transparent', 'text-[#5a5753]');
+                e.currentTarget.classList.add('border-[#6d1b2a]', 'bg-[#6d1b2a]', 'text-[#f7f3e8]');
+            });
+        });
+
+        // Form Login Submit
+        document.getElementById('loginForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const name = document.getElementById('guestName').value;
+            const table = document.getElementById('guestTable').value;
+            
+            if (name && table) {
+                state.name = name;
+                state.table = table;
+                
+                // Update UI Text
+                document.getElementById('displayName').innerText = name;
+                document.getElementById('displayTable').innerText = `Meja ${table}`;
+                document.getElementById('displayRoom').innerText = state.roomType;
+                
+                // Atur warna label ruangan berdasarkan tipe
+                const rmBadge = document.getElementById('displayRoom');
+                rmBadge.className = 'text-[9px] font-sans font-bold uppercase tracking-wider px-1.5 py-0.5 border';
+                if(state.roomType === 'VIP Room') rmBadge.classList.add('border-[#b8860b]', 'text-[#b8860b]');
+                else if(state.roomType === 'Lounge Hiburan') rmBadge.classList.add('border-[#3a405a]', 'text-[#3a405a]');
+                else rmBadge.classList.add('border-[#6d1b2a]', 'text-[#6d1b2a]');
+
+                renderMenu();
+                goToPage('menu');
+            }
+        });
+
+        // Pindah Tab Menu
+        document.querySelectorAll('.tab-btn').forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                const tab = e.currentTarget.getAttribute('data-tab');
+                state.activeTab = tab;
+                
+                // Styling
+                document.querySelectorAll('.tab-btn').forEach(b => {
+                    b.classList.remove('border-[#6d1b2a]', 'text-[#6d1b2a]');
+                    b.classList.add('border-transparent', 'text-[#8c8880]');
+                });
+                e.currentTarget.classList.remove('border-transparent', 'text-[#8c8880]');
+                e.currentTarget.classList.add('border-[#6d1b2a]', 'text-[#6d1b2a]');
+
+                // Ubah Title
+                const titleMap = { 'makanan': 'Plats Principaux', 'snack': 'Hors d\'œuvres', 'minuman': 'Boissons' };
+                document.getElementById('tabTitle').innerText = titleMap[tab];
+
+                renderMenu();
+            });
+        });
+
+        // Pindah Metode Pembayaran
+        document.querySelectorAll('.pay-btn').forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                const method = e.currentTarget.getAttribute('data-method');
+                state.paymentMethod = method;
+                
+                document.querySelectorAll('.pay-btn').forEach(b => {
+                    b.classList.remove('border-[#6d1b2a]', 'bg-[#6d1b2a]', 'text-[#f7f3e8]');
+                    b.classList.add('border-[#d3ccc0]', 'bg-transparent', 'text-[#5a5753]');
+                });
+                e.currentTarget.classList.remove('border-[#d3ccc0]', 'bg-transparent', 'text-[#5a5753]');
+                e.currentTarget.classList.add('border-[#6d1b2a]', 'bg-[#6d1b2a]', 'text-[#f7f3e8]');
+            });
+        });
+
+        // Kalkulasi Keranjang
+        function getCartSubtotal() { return state.cart.reduce((tot, item) => total + (item.price * item.qty), 0); }
+        function getCartCount() { return state.cart.reduce((cnt, item) => cnt + item.qty, 0); }
+        function calculateBill() {
+            const subtotal = state.cart.reduce((tot, item) => tot + (item.price * item.qty), 0);
+            const tax = subtotal * 0.10;
+            let svcRate = 0.08;
+            if(state.roomType === 'VIP Room') svcRate = 0.15;
+            if(state.roomType === 'Lounge Hiburan') svcRate = 0.12;
+            const svc = subtotal * svcRate;
+            return { subtotal, tax, svc, total: subtotal + tax + svc, svcRate: svcRate * 100 };
+        }
+
+        // Tambah/Kurang Item
+        window.updateQty = function(id, delta) {
+            const itemObj = MENU_ITEMS.find(i => i.id === id);
+            const existing = state.cart.find(i => i.id === id);
+            
+            if (existing) {
+                existing.qty += delta;
+                if (existing.qty <= 0) {
+                    state.cart = state.cart.filter(i => i.id !== id);
+                }
+            } else if (delta > 0) {
+                state.cart.push({ ...itemObj, qty: 1 });
+            }
+            
+            renderMenu();
+            renderCart();
+            updateFloatingCart();
+        }
+
+        // Render Menu
+        function renderMenu() {
+            const container = document.getElementById('menuContainer');
+            container.innerHTML = '';
+            
+            const filteredMenu = MENU_ITEMS.filter(item => item.type === state.activeTab);
+            
+            filteredMenu.forEach(item => {
+                const cartItem = state.cart.find(i => i.id === item.id);
+                const qty = cartItem ? cartItem.qty : 0;
+                
+                let labelHtml = '';
+                if(item.label) {
+                    labelHtml = `<div class="absolute top-0 right-0 bg-[#6d1b2a] text-[#f7f3e8] text-[9px] font-bold uppercase tracking-widest px-3 py-1.5 shadow-md border-b border-l border-[#4a121c]">${item.label}</div>`;
+                }
+
+                let controlHtml = '';
+                if (qty > 0) {
+                    controlHtml = `
+                        <div class="flex items-center gap-4 bg-[#f2ece1] px-2 py-1 border border-[#d3ccc0]">
+                            <button onclick="updateQty(${item.id}, -1)" class="w-6 h-6 flex items-center justify-center text-[#2c2b2a]"><i data-lucide="minus" class="w-3.5 h-3.5"></i></button>
+                            <span class="font-sans font-bold text-[#2c2b2a] w-4 text-center text-sm">${qty}</span>
+                            <button onclick="updateQty(${item.id}, 1)" class="w-6 h-6 flex items-center justify-center text-[#2c2b2a]"><i data-lucide="plus" class="w-3.5 h-3.5"></i></button>
+                        </div>
+                    `;
+                } else {
+                    controlHtml = `<button onclick="updateQty(${item.id}, 1)" class="px-6 py-2 bg-transparent border border-[#2c2b2a] text-[#2c2b2a] font-sans font-bold text-[10px] uppercase tracking-widest">Tambahkan</button>`;
+                }
+
+                container.innerHTML += `
+                    <div class="bg-[#fdfbf7] p-3 shadow-sm border border-[#e5dfd3] flex flex-col group relative">
+                        <div class="relative h-48 w-full mb-4 border border-[#e5dfd3] p-1">
+                            <img src="${item.image}" alt="" class="w-full h-full object-cover filter brightness-[0.95] sepia-[0.1]" />
+                            ${labelHtml}
+                        </div>
+                        <div class="px-2 pb-2">
+                            <div class="flex justify-between items-start mb-2 gap-4">
+                                <h3 class="font-serif font-bold text-xl text-[#2c2b2a] leading-tight flex-1">${item.name}</h3>
+                                <div class="text-right">
+                                    <span class="font-sans font-bold text-[#6d1b2a] text-sm tracking-wide">${formatIDR(item.price)}</span>
+                                </div>
+                            </div>
+                            <p class="text-[#5a5753] text-xs leading-relaxed italic mb-4">${item.desc}</p>
+                            <div class="flex justify-end pt-3 border-t border-[#e5dfd3] border-dashed">
+                                ${controlHtml}
+                            </div>
+                        </div>
+                    </div>
+                `;
+            });
+            lucide.createIcons(); // Re-render icons
+        }
+
+        function updateFloatingCart() {
+            const bar = document.getElementById('floatingCart');
+            const count = getCartCount();
+            if (count > 0) {
+                bar.classList.remove('hidden');
+                document.getElementById('cartCountBadge').innerText = count;
+                document.getElementById('cartTotalText').innerText = formatIDR(calculateBill().total);
+            } else {
+                bar.classList.add('hidden');
+            }
+        }
+
+        // Render Cart Page
+        function renderCart() {
+            const list = document.getElementById('cartItemsList');
+            list.innerHTML = '';
+            
+            state.cart.forEach(item => {
+                list.innerHTML += `
+                    <div class="flex justify-between items-start text-[#2c2b2a]">
+                        <div class="flex-1 pr-4">
+                            <div class="flex items-start gap-2">
+                                <span class="font-sans font-bold text-[11px] mt-1">${item.qty}x</span>
+                                <h4 class="text-sm font-bold leading-snug">${item.name}</h4>
+                            </div>
+                            <div class="flex items-center gap-3 mt-1 ml-6">
+                                <button onclick="updateQty(${item.id}, -1)" class="text-[#a39f98]"><i data-lucide="minus" class="w-3 h-3"></i></button>
+                                <button onclick="updateQty(${item.id}, 1)" class="text-[#a39f98]"><i data-lucide="plus" class="w-3 h-3"></i></button>
+                            </div>
+                        </div>
+                        <p class="font-sans text-sm font-bold">${formatIDR(item.price * item.qty)}</p>
+                    </div>
+                `;
+            });
+
+            const bill = calculateBill();
+            document.getElementById('billSubtotal').innerText = formatIDR(bill.subtotal);
+            document.getElementById('billTax').innerText = formatIDR(bill.tax);
+            document.getElementById('billServiceLabel').innerText = `Service (${state.roomType})`;
+            document.getElementById('billService').innerText = formatIDR(bill.svc);
+            document.getElementById('billGrandTotal').innerText = formatIDR(bill.total);
+            
+            // Payment screen sync
+            document.getElementById('payRoomInfo').innerText = `Table ${state.table} • ${state.roomType}`;
+            document.getElementById('payGrandTotal').innerText = formatIDR(bill.total);
+            
+            renderPaymentInstruction();
+            lucide.createIcons();
+        }
+
+        function renderPaymentInstruction() {
+            const container = document.getElementById('paymentInstructions');
+            let html = '';
+            if(state.paymentMethod === 'qris') {
+                html = `
+                    <div class="p-4 bg-white border-2 border-[#d3ccc0] mb-6"><i data-lucide="qr-code" class="w-32 h-32 text-[#2c2b2a]"></i></div>
+                    <p class="text-[#5a5753] text-xs italic">Pindai kode QR di atas untuk pembayaran.</p>
+                `;
+            } else if (state.paymentMethod === 'gopay') {
+                html = `
+                    <i data-lucide="smartphone-nfc" class="w-12 h-12 text-[#2c2b2a] mb-4"></i>
+                    <h3 class="font-bold font-sans text-[#2c2b2a] text-sm uppercase tracking-widest">Aplikasi Gojek</h3>
+                    <p class="text-[#5a5753] text-xs italic mt-2">Instruksi pembayaran telah dikirim ke perangkat Anda.</p>
+                `;
+            } else if (state.paymentMethod === 'dana') {
+                html = `
+                    <i data-lucide="wallet" class="w-12 h-12 text-[#2c2b2a] mb-4"></i>
+                    <h3 class="font-bold font-sans text-[#2c2b2a] text-sm uppercase tracking-widest">Aplikasi DANA</h3>
+                    <p class="text-[#5a5753] text-xs italic mt-2">Anda akan dialihkan ke gerbang aman DANA.</p>
+                `;
+            } else {
+                html = `
+                    <i data-lucide="landmark" class="w-12 h-12 text-[#2c2b2a] mb-4"></i>
+                    <div class="border border-[#d3ccc0] p-4 bg-[#f2ece1] w-full text-center">
+                        <p class="font-sans text-[9px] text-[#5a5753] font-bold mb-1 uppercase tracking-widest">VA Bank BCA</p>
+                        <p class="text-xl font-bold text-[#2c2b2a] font-mono tracking-widest">3901 0812 3456</p>
+                    </div>
+                `;
+            }
+            container.innerHTML = html;
+            lucide.createIcons();
+        }
+
+        // Navigasi Antar Halaman
+        window.goToPage = function(pageId) {
+            document.querySelectorAll('#app > div[id^="page-"]').forEach(el => {
+                el.classList.add('hidden');
+            });
+            document.getElementById('page-' + pageId).classList.remove('hidden');
+            window.scrollTo(0,0);
+            if(pageId === 'cart') renderCart();
+            if(pageId === 'payment') renderPaymentInstruction();
+        }
+
+        // Tampilkan Modal Sukses
+        window.handlePaymentSuccess = function() {
+            document.getElementById('successModal').classList.remove('hidden');
+            document.getElementById('successModal').classList.add('flex');
+            window.scrollTo(0,0);
+        }
+
+        // Reset Aplikasi
+        window.resetApp = function() {
+            state.cart = [];
+            document.getElementById('successModal').classList.add('hidden');
+            document.getElementById('successModal').classList.remove('flex');
+            updateFloatingCart();
+            goToPage('menu');
+        }
+
+    </script>
+</body>
+</html>
+
+```
